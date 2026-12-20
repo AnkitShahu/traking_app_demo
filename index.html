@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Growth Deck — Application Portfolio &amp; Page-Wise Demo</title>
+  <meta name="description" content="Interactive portfolio showcase and page-by-page breakdown of Growth Deck, a local-first personal growth tracker, habit builder, and Windows desktop notifier.">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon">
+          <img src="./assets/icon.png" alt="Growth Deck logo">
+        </span>
+        <span>
+          GROWTH DECK
+          <span class="brand-sub" data-i18n="brand.sub">Application Portfolio &amp; Demo</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Portfolio sections">
+        <a href="#overview" data-i18n="nav.overview">Overview</a>
+        <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
+        <a href="#pages" data-i18n="nav.pages">Page Walkthrough</a>
+        <a href="#setup" data-i18n="nav.setup">Structure &amp; Run</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language selector">
+          <button type="button" id="demoLangEn" class="lang-btn is-active" aria-pressed="true">English</button>
+          <button type="button" id="demoLangHinglish" class="lang-btn" aria-pressed="false">Hinglish</button>
+        </div>
+        <a href="#pages" class="header-cta">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span data-i18n="nav.cta">Explore 9 Pages</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-enter">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Local-First Windows Desktop &amp; Web App</span>
+          </div>
+          <h1>
+            <span data-i18n="hero.title1">Track Daily Growth.</span><br>
+            <span class="gradient-text" data-i18n="hero.title2">Stay Nudged Every Day.</span>
+          </h1>
+          <p class="hero-lead" data-i18n-html="hero.lead">
+            <strong>Growth Deck</strong> is a lightweight personal productivity assistant built with
+            <strong>Node.js, Express, SQLite, Vanilla JS</strong>, and native <strong>PowerShell Windows Toast Alerts</strong>.
+            No React bundler, no cloud lock-in — your habits, tasks, growth notices, and daily journal stay 100% private on your PC.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#pages" class="btn btn-primary">
+              <span data-i18n="hero.btnPages">View Page-Wise Breakdown</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <button type="button" class="btn btn-emerald" id="previewToastBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span data-i18n="hero.btnToast">Preview Alert Animation</span>
+            </button>
+          </div>
+
+          <div class="hero-pills" aria-label="Technology stack">
+            <span class="tech-pill">Node.js + Express</span>
+            <span class="tech-pill">SQLite3</span>
+            <span class="tech-pill">Vanilla HTML / CSS / JS</span>
+            <span class="tech-pill">Tailwind CDN</span>
+            <span class="tech-pill">PowerShell Tray</span>
+            <span class="tech-pill">Docker Optional</span>
+          </div>
+        </div>
+
+        <!-- Animated Live App Tour Carousel -->
+        <div class="showcase-shell hero-enter-delay" id="showcaseShell" aria-label="Interactive tour of Growth Deck screens">
+          <div class="window-chrome">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="window-title" id="stageTitle">http://localhost:3000 — Dashboard</div>
+            <button type="button" class="carousel-pause-btn" id="carouselToggleBtn" aria-label="Pause screenshot slideshow">
+              <span id="carouselToggleIcon" aria-hidden="true">&#10074;&#10074;</span>
+              <span id="carouselToggleLabel">Pause</span>
+            </button>
+          </div>
+
+          <div class="stage-viewport" id="stageViewport">
+            <figure class="stage-slide is-active" data-index="0" data-label="Dashboard">
+              <img src="./assets/screenshots/01-dashboard.png" alt="Growth Deck Dashboard showing KPI cards, urgent tasks, habit checklist, and pinned notices">
+              <figcaption class="stage-caption">
+                <div>
+                  <strong data-i18n="slide.0.title">01 · Dashboard Command Center</strong>
+                  <span data-i18n="slide.0.sub">KPIs, urgent tasks, habit checklist &amp; pinned notices</span>
+                </div>
+                <button type="button" class="stage-zoom-btn" data-zoom-index="0" data-i18n="carousel.zoom">Zoom</button>
+              </figcaption>
+            </figure>
+            <figure class="stage-slide" data-index="1" data-label="Daily Activity">
+              <img src="./assets/screenshots/02-daily-activity.png" alt="Daily Activity Tracker page with quick log form and 7-day chart">
+              <figcaption class="stage-caption">
+                <div>
+                  <strong data-i18n="slide.1.title">02 · Daily Activity Tracker</strong>
+                  <span data-i18n="slide.1.sub">Fast activity logging, energy levels &amp; 7-day bar chart</span>
+                </div>
+                <button type="button" class="stage-zoom-btn" data-zoom-index="1" data-i18n="carousel.zoom">Zoom</button>
+              </figcaption>
+            </figure>
+            <figure class="stage-slide" data-index="2" data-label="Growth Notices">
+              <img src="./assets/screenshots/03-growth-notices.png" alt="Growth Notices board displaying color-coded cards with stages, tags, and version counts">
+              <figcaption class="stage-caption">
+                <div>
+                  <strong data-i18n="slide.2.title">03 · Growth Notices Board</strong>
+                  <span data-i18n="slide.2.sub">Versioned growth notes with stages, tags &amp; pinning</span>
+                </div>
+                <button type="button" class="stage-zoom-btn" data-zoom-index="2" data-i18n="carousel.zoom">Zoom</button>
+              </figcaption>
+            </figure>
+            <figure class="stage-slide" data-index="3" data-label="Tasks & Todos">
+              <img src="./assets/screenshots/04-tasks-todos.png" alt="Tasks and Todos view with priority filters, search bar, and pending tasks">
+              <figcaption class="stage-caption">
+                <div>
+                  <strong data-i18n="slide.3.title">04 · Tasks &amp; Todos Manager</strong>
+                  <span data-i18n="slide.3.sub">Priorities, recurring routines, reminders &amp; instant search</span>
+                </div>
+                <button type="button" class="stage-zoom-btn" data-zoom-index="3" data-i18n="carousel.zoom">Zoom</button>
+              </figcaption>
+            </figure>
+            <figure class="stage-slide" data-index="4" data-label="Habit Streaks">
+              <img src="./assets/screenshots/05-habit-streaks.png" alt="Habit Streaks view displaying five daily habits with 7-day tracking grids">
+              <figcaption class="stage-caption">
+                <div>
+                  <strong data-i18n="slide.4.title">05 · Habit Streaks</strong>
+                  <span data-i18n="slide.4.sub">Daily micro-habits with streak badges &amp; 7-day bubbles</span>
+                </div>
+                <button type="button" class="stage-zoom-btn" data-zoom-index="4" data-i18n="carousel.zoom">Zoom</button>
+              </figcaption>
+            </figure>
+            <figure class="stage-slide" data-index="5" data-label="Goals & Growth">
+              <img src="./assets/screenshots/06-goals-growth.png" alt="Goals and Growth view for long-term milestones and progress bars">
+              <figcaption class="stage-caption">
+                <div>
+                  <strong data-i18n="slide.5.title">06 · Goals &amp; Milestones</strong>
+                  <span data-i18n="slide.5.sub">Long-term target dates &amp; interactive progress tracking</span>
+                </div>
+                <button type="button" class="stage-zoom-btn" data-zoom-index="5" data-i18n="carousel.zoom">Zoom</button>
+              </figcaption>
+            </figure>
+            <figure class="stage-slide" data-index="6" data-label="Daily Journal">
+              <img src="./assets/screenshots/07-daily-journal.png" alt="Daily Journal view with morning focus, evening wins, and mood selector">
+              <figcaption class="stage-caption">
+                <div>
+                  <strong data-i18n="slide.6.title">07 · Daily Reflection Journal</strong>
+                  <span data-i18n="slide.6.sub">Morning focus priming, evening wins &amp; mood selector</span>
+                </div>
+                <button type="button" class="stage-zoom-btn" data-zoom-index="6" data-i18n="carousel.zoom">Zoom</button>
+              </figcaption>
+            </figure>
+            <figure class="stage-slide" data-index="7" data-label="Alerts & Settings">
+              <img src="./assets/screenshots/08-alerts-settings.png" alt="Alerts and Settings view showing daily Windows Toast schedules and auto-start commands">
+              <figcaption class="stage-caption">
+                <div>
+                  <strong data-i18n="slide.7.title">08 · Windows Alerts &amp; Settings</strong>
+                  <span data-i18n="slide.7.sub">Daily toast schedule, chime test &amp; Windows auto-start</span>
+                </div>
+                <button type="button" class="stage-zoom-btn" data-zoom-index="7" data-i18n="carousel.zoom">Zoom</button>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="stage-progress-track" aria-hidden="true">
+            <div class="stage-progress-fill" id="stageProgressFill"></div>
+          </div>
+
+          <div class="stage-thumbs" id="stageThumbs" aria-label="Choose screenshot slide">
+            <button type="button" class="stage-thumb is-active" data-goto="0" data-i18n="thumb.0">1. Home</button>
+            <button type="button" class="stage-thumb" data-goto="1" data-i18n="thumb.1">2. Activity</button>
+            <button type="button" class="stage-thumb" data-goto="2" data-i18n="thumb.2">3. Notices</button>
+            <button type="button" class="stage-thumb" data-goto="3" data-i18n="thumb.3">4. Tasks</button>
+            <button type="button" class="stage-thumb" data-goto="4" data-i18n="thumb.4">5. Habits</button>
+            <button type="button" class="stage-thumb" data-goto="5" data-i18n="thumb.5">6. Goals</button>
+            <button type="button" class="stage-thumb" data-goto="6" data-i18n="thumb.6">7. Journal</button>
+            <button type="button" class="stage-thumb" data-goto="7" data-i18n="thumb.7">8. Alerts</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KEY METRICS ================= -->
+    <div class="container">
+      <div class="metrics-strip" aria-label="Application highlights">
+        <div class="metric-card reveal-on-scroll">
+          <div class="metric-value indigo" data-count-to="9">9</div>
+          <div class="metric-label" data-i18n="metric.0.label">Dedicated App Views</div>
+          <div class="metric-hint" data-i18n="metric.0.hint">Sidebar SPA navigation with live badges</div>
+        </div>
+        <div class="metric-card reveal-on-scroll">
+          <div class="metric-value emerald" data-count-to="10">10</div>
+          <div class="metric-label" data-i18n="metric.1.label">SQLite Data Tables</div>
+          <div class="metric-hint" data-i18n="metric.1.hint">Persisted locally in data/tracker.db</div>
+        </div>
+        <div class="metric-card reveal-on-scroll">
+          <div class="metric-value amber" data-count-to="6">6</div>
+          <div class="metric-label" data-i18n="metric.2.label">Quick Action Modals</div>
+          <div class="metric-hint" data-i18n="metric.2.hint">Tasks, habits, goals, notices, history &amp; alerts</div>
+        </div>
+        <div class="metric-card reveal-on-scroll">
+          <div class="metric-value purple" data-count-to="0">0</div>
+          <div class="metric-label" data-i18n="metric.3.label">Build Steps Required</div>
+          <div class="metric-hint" data-i18n="metric.3.hint">Instant vanilla HTML/CSS/JS + Express</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= OVERVIEW / PORTFOLIO INTRO ================= -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="section-kicker" data-i18n="overview.kicker">Portfolio Introduction</p>
+          <h2 class="section-title" data-i18n="overview.title">Why Growth Deck Exists</h2>
+          <p class="section-desc" data-i18n="overview.desc">
+            Most habit trackers either hide behind monthly cloud subscriptions or stay silent inside a closed browser tab.
+            Growth Deck solves both by combining a fast local web dashboard with proactive native Windows desktop reminders.
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="info-card reveal-on-scroll">
+            <div class="info-icon indigo" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            </div>
+            <h3 data-i18n="overview.c1.title">100% Local-First Privacy</h3>
+            <p data-i18n-html="overview.c1.desc">
+              All tasks, habits, reflections, activity logs, and versioned notices are stored in a single portable SQLite file (<code>data/tracker.db</code>) with zero third-party cloud tracking.
+            </p>
+          </article>
+
+          <article class="info-card reveal-on-scroll">
+            <div class="info-icon emerald" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </div>
+            <h3 data-i18n="overview.c2.title">Proactive Windows Alerts</h3>
+            <p data-i18n="overview.c2.desc">
+              A lightweight PowerShell 5.1 System Tray notifier checks schedules every 30 seconds and triggers native Windows 10/11 Toast alerts — even when the browser window is closed.
+            </p>
+          </article>
+
+          <article class="info-card reveal-on-scroll">
+            <div class="info-icon amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3 data-i18n="overview.c3.title">Zero-Bloat Architecture</h3>
+            <p data-i18n="overview.c3.desc">
+              Runs directly on Node.js + Express with vanilla JS and SQLite — no heavy Electron bundle, no React build toolchain, and optional Docker Compose support out of the box.
+            </p>
+          </article>
+        </div>
+
+        <!-- Animated Architecture Flow -->
+        <div class="arch-card reveal-on-scroll" id="architecture">
+          <div class="arch-head">
+            <div>
+              <h3 data-i18n="arch.title">How the System Works Together</h3>
+              <p class="snapshot-note" data-i18n="arch.sub">Animated data &amp; notification flow across the native Windows app stack</p>
+            </div>
+            <button type="button" class="carousel-pause-btn" id="flowToggleBtn" aria-label="Pause architecture flow animation">
+              <span id="flowToggleIcon" aria-hidden="true">&#10074;&#10074;</span>
+              <span id="flowToggleLabel">Pause Flow</span>
+            </button>
+          </div>
+
+          <div class="arch-flow" id="archFlow">
+            <div class="arch-node">
+              <span class="arch-node-badge" style="background: rgba(245,158,11,0.16); color: #fbbf24;" data-i18n="arch.n1.badge">Frontend</span>
+              <h4 data-i18n="arch.n1.title">Desktop Web UI</h4>
+              <p data-i18n-html="arch.n1.desc">public/index.html + app.js<br>Chrome/Edge App Window</p>
+            </div>
+            <div class="arch-connector" aria-hidden="true"></div>
+            <div class="arch-node">
+              <span class="arch-node-badge" style="background: rgba(99,102,241,0.18); color: #a5b4fc;" data-i18n="arch.n2.badge">Backend API</span>
+              <h4 data-i18n="arch.n2.title">Express Server</h4>
+              <p data-i18n-html="arch.n2.desc">backend/server.js<br>REST API + 15s Scheduler</p>
+            </div>
+            <div class="arch-connector" aria-hidden="true"></div>
+            <div class="arch-node">
+              <span class="arch-node-badge" style="background: rgba(16,185,129,0.16); color: #34d399;" data-i18n="arch.n3.badge">Storage</span>
+              <h4 data-i18n="arch.n3.title">SQLite Database</h4>
+              <p data-i18n-html="arch.n3.desc">data/tracker.db<br>10 Persistent Tables</p>
+            </div>
+            <div class="arch-connector" aria-hidden="true"></div>
+            <div class="arch-node">
+              <span class="arch-node-badge" style="background: rgba(168,85,247,0.18); color: #d8b4fe;" data-i18n="arch.n4.badge">OS Layer</span>
+              <h4 data-i18n="arch.n4.title">Windows Notifier</h4>
+              <p data-i18n-html="arch.n4.desc">tray-app.ps1 &amp; toast<br>Task Scheduler Auto-Start</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE-WISE BREAKDOWN ================= -->
+    <section class="section" id="pages">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="section-kicker" data-i18n="pages.kicker">Page-Wise Breakdown</p>
+          <h2 class="section-title" data-i18n="pages.title">Every Screen, Captured Live</h2>
+          <p class="section-desc" data-i18n-html="pages.desc">
+            Real 1440&times;900 screenshots captured directly from the running Growth Deck application.
+            Click any screenshot to inspect it full-size in the lightbox viewer, or filter by category below.
+          </p>
+        </div>
+
+        <div class="filter-bar" aria-label="Filter application pages">
+          <div class="filter-group" id="pageFilters">
+            <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="filter.all">All 9 Pages</button>
+            <button type="button" class="filter-btn" data-filter="daily" data-i18n="filter.daily">Daily Tracking</button>
+            <button type="button" class="filter-btn" data-filter="growth" data-i18n="filter.growth">Planning &amp; Growth</button>
+            <button type="button" class="filter-btn" data-filter="system" data-i18n="filter.system">Alerts &amp; System</button>
+          </div>
+          <span class="jump-hint" data-i18n="filter.hint">Tip: Click any screenshot to zoom &amp; step with arrow keys</span>
+        </div>
+
+        <div class="pages-list" id="pagesList">
+
+          <!-- Page 1: Dashboard -->
+          <article class="page-card reveal-on-scroll" data-category="daily" style="--accent: #6366f1;" id="page-dashboard">
+            <div class="page-media">
+              <button type="button" class="screenshot-trigger" data-zoom-index="0" aria-label="Enlarge screenshot of Dashboard page">
+                <img src="./assets/screenshots/01-dashboard.png" alt="Growth Deck Dashboard page screenshot" loading="lazy">
+                <span class="zoom-overlay" data-i18n="zoom.badge">Click to Zoom</span>
+              </button>
+            </div>
+            <div class="page-content">
+              <div class="page-meta-row">
+                <span class="page-num">PAGE 01</span>
+                <span class="page-tag" data-i18n="tag.daily">Daily Tracking</span>
+                <span class="page-route">#view-dashboard</span>
+              </div>
+              <h3 data-i18n="p1.title">Dashboard Command Center</h3>
+              <p class="page-summary" data-i18n="p1.sum">
+                Your morning-to-evening home screen. Pulls live stats from every module so you can see progress, check urgent tasks, tick off habits, and keep pinned growth notices in view at a glance.
+              </p>
+              <ul class="feature-list">
+                <li><span class="feature-dot"></span><span data-i18n-html="p1.f1"><strong>4 Interactive KPI Cards</strong> — Tasks Completed, Habits Done Today, Top Habit Streak, and Today's Focus Mood; clicking each jumps straight to its page.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p1.f2"><strong>Due Today &amp; Urgent Tasks</strong> paired with <strong>Today's Habit Checklist</strong> for one-click completion without leaving home.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p1.f3"><strong>Daily Growth Intention Banner</strong> with inline activity count and shortcut to update your reflection journal.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p1.f4"><strong>Pinned Growth Notices Board</strong> plus top-bar quick actions (<em>New Notice</em>, <em>New Task</em>, <em>Log Activity</em>) and persistent live clock.</span></li>
+              </ul>
+              <div class="page-foot">
+                <span class="snapshot-note" data-i18n="p1.note">Live capture: 4 KPIs, 2 active tasks, 5 habits, 1 pinned notice visible.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- New Feature: Day Planner & Calendar -->
+          <article class="page-card is-reversed reveal-on-scroll" data-category="daily" style="--accent: #38bdf8;" id="page-planner">
+            <div class="page-media">
+              <div class="planner-preview-shell" aria-label="Interactive UI preview of the Day Planner and Calendar page">
+                <div class="pp-toolbar">
+                  <div class="pp-toolbar-left">
+                    <span class="pp-today-btn" data-i18n="pp.today">Today</span>
+                    <span class="pp-month-title" data-i18n="pp.monthTitle">December 2026</span>
+                  </div>
+                  <div class="pp-mode-group" role="group" aria-label="Preview Day Planner mode">
+                    <button type="button" class="pp-mode-btn is-active" data-pp-mode="split" data-i18n="pp.modeSplit">Split</button>
+                    <button type="button" class="pp-mode-btn" data-pp-mode="day" data-i18n="pp.modeDay">Day</button>
+                    <button type="button" class="pp-mode-btn" data-pp-mode="month" data-i18n="pp.modeMonth">Month</button>
+                  </div>
+                </div>
+
+                <div class="pp-grid" id="ppGrid">
+                  <div class="pp-cal">
+                    <div class="pp-dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+                    <div class="pp-days">
+                      <div class="pp-day is-dim"><span class="pp-num">13</span></div>
+                      <div class="pp-day"><span class="pp-num">14</span><div class="pp-dots"><span class="pp-dot indigo"></span></div></div>
+                      <div class="pp-day"><span class="pp-num">15</span><div class="pp-dots"><span class="pp-dot emerald"></span><span class="pp-dot amber"></span></div></div>
+                      <div class="pp-day"><span class="pp-num">16</span></div>
+                      <div class="pp-day"><span class="pp-num">17</span><div class="pp-dots"><span class="pp-dot rose"></span></div></div>
+                      <div class="pp-day"><span class="pp-num">18</span><div class="pp-dots"><span class="pp-dot indigo"></span><span class="pp-dot purple"></span></div></div>
+                      <div class="pp-day"><span class="pp-num">19</span></div>
+                      <div class="pp-day is-today is-selected"><span class="pp-num">20</span><div class="pp-dots"><span class="pp-dot indigo"></span><span class="pp-dot emerald"></span><span class="pp-dot amber"></span></div></div>
+                      <div class="pp-day"><span class="pp-num">21</span><div class="pp-dots"><span class="pp-dot amber"></span></div></div>
+                      <div class="pp-day"><span class="pp-num">22</span><div class="pp-dots"><span class="pp-dot indigo"></span></div></div>
+                      <div class="pp-day"><span class="pp-num">23</span><div class="pp-dots"><span class="pp-dot emerald"></span></div></div>
+                      <div class="pp-day"><span class="pp-num">24</span></div>
+                      <div class="pp-day"><span class="pp-num">25</span><div class="pp-dots"><span class="pp-dot purple"></span></div></div>
+                      <div class="pp-day"><span class="pp-num">26</span></div>
+                    </div>
+                  </div>
+
+                  <div class="pp-timeline">
+                    <div class="pp-quickbar">
+                      <span class="pp-quick-input" data-i18n="pp.quickPlaceholder">Quick add a task for this day...</span>
+                      <span class="pp-quick-btn" data-i18n="pp.addBtn">+ Add</span>
+                    </div>
+                    <div class="pp-slots">
+                      <div class="pp-slot">
+                        <span class="pp-hour">09:00</span>
+                        <div class="pp-block indigo">Morning Deep Work <span>1h</span></div>
+                      </div>
+                      <div class="pp-slot">
+                        <span class="pp-hour">11:30</span>
+                        <div class="pp-block amber">Learning Sprint <span>1h</span></div>
+                      </div>
+                      <div class="pp-now-line" aria-hidden="true"></div>
+                      <div class="pp-slot">
+                        <span class="pp-hour">14:00</span>
+                        <div class="pp-block emerald">Growth Review <span>30m</span></div>
+                      </div>
+                      <div class="pp-slot">
+                        <span class="pp-hour">18:30</span>
+                        <div class="pp-block purple">Evening Journal <span>30m</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pp-legend-row">
+                  <div class="pp-legend-items">
+                    <span><i class="pp-dot indigo"></i> Work</span>
+                    <span><i class="pp-dot emerald"></i> Growth</span>
+                    <span><i class="pp-dot amber"></i> Learn</span>
+                    <span><i class="pp-dot rose"></i> Health</span>
+                    <span><i class="pp-dot purple"></i> Personal</span>
+                  </div>
+                  <span class="pp-preview-pill" data-i18n="pp.previewBadge">Interactive Preview</span>
+                </div>
+              </div>
+            </div>
+            <div class="page-content">
+              <div class="page-meta-row">
+                <span class="new-feature-badge" data-i18n="pp.badge">NEW</span>
+                <span class="page-tag" data-i18n="tag.daily">Daily Tracking</span>
+                <span class="page-route">#view-planner</span>
+              </div>
+              <h3 data-i18n="pp.title">Day Planner &amp; Calendar</h3>
+              <p class="page-summary" data-i18n="pp.sum">
+                A Google Calendar-style workspace that combines an interactive month grid with a 24-hour day timeline so you can time-block tasks, drag to reschedule, and spot busy days instantly.
+              </p>
+              <ul class="feature-list">
+                <li><span class="feature-dot"></span><span data-i18n-html="pp.f1"><strong>3 View Modes (Split / Day / Month)</strong> — toggle between the side-by-side layout, focused hourly timeline, or expanded month calendar.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="pp.f2"><strong>Interactive Month Grid</strong> with color-coded task chips by category, <code>+N more</code> overflow counts, quick <code>+</code> add button per day, and double-click scheduling.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="pp.f3"><strong>24-Hour Day Timeline &amp; Quick-Add Bar</strong> featuring an All-Day strip, duration picker (30m–2h), clickable hour slots, and a live current-time line.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="pp.f4"><strong>Drag-and-Drop Rescheduling</strong> — drag tasks onto any day cell or hour slot to move due dates and reminders automatically.</span></li>
+              </ul>
+              <div class="page-foot">
+                <span class="snapshot-note" data-i18n="pp.note">Interactive layout preview — try switching Split, Day, and Month modes above.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Page 2: Daily Activity -->
+          <article class="page-card is-reversed reveal-on-scroll" data-category="daily" style="--accent: #10b981;" id="page-activity">
+            <div class="page-media">
+              <button type="button" class="screenshot-trigger" data-zoom-index="1" aria-label="Enlarge screenshot of Daily Activity Tracker page">
+                <img src="./assets/screenshots/02-daily-activity.png" alt="Growth Deck Daily Activity Tracker page screenshot" loading="lazy">
+                <span class="zoom-overlay" data-i18n="zoom.badge">Click to Zoom</span>
+              </button>
+            </div>
+            <div class="page-content">
+              <div class="page-meta-row">
+                <span class="page-num" style="background: rgba(16,185,129,0.16); color: #34d399; border-color: rgba(16,185,129,0.32);">PAGE 02</span>
+                <span class="page-tag" data-i18n="tag.daily">Daily Tracking</span>
+                <span class="page-route">#view-activity</span>
+              </div>
+              <h3 data-i18n="p2.title">Daily Activity Tracker</h3>
+              <p class="page-summary" data-i18n="p2.sum">
+                A fast timeline for logging every focused session, workout, study block, or milestone — backed by a 7-day rolling chart so your effort stays measurable.
+              </p>
+              <ul class="feature-list">
+                <li><span class="feature-dot"></span><span data-i18n-html="p2.f1"><strong>Quick Log Activity Form</strong> capturing title, category (Growth, Learning, Work, Health, Personal), duration (mins), energy level, and optional takeaway.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p2.f2"><strong>Date Picker Navigation</strong> to review or backfill entries on any calendar day in local time (no UTC drift).</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p2.f3"><strong>Selected Day Summary</strong> calculating total activities, total minutes logged, and your top focus category.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p2.f4"><strong>7-Day Activity Minutes Bar Chart</strong> powered by pure CSS and <code>/api/activities/weekly-summary</code>.</span></li>
+              </ul>
+              <div class="page-foot">
+                <span class="snapshot-note" data-i18n="p2.note">Live capture: Ready-to-log state showing Mon–Sun chart and timeline empty state.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Page 3: Growth Notices -->
+          <article class="page-card reveal-on-scroll" data-category="growth" style="--accent: #f59e0b;" id="page-notices">
+            <div class="page-media">
+              <button type="button" class="screenshot-trigger" data-zoom-index="2" aria-label="Enlarge screenshot of Growth Notices page">
+                <img src="./assets/screenshots/03-growth-notices.png" alt="Growth Deck Growth Notices board screenshot" loading="lazy">
+                <span class="zoom-overlay" data-i18n="zoom.badge">Click to Zoom</span>
+              </button>
+            </div>
+            <div class="page-content">
+              <div class="page-meta-row">
+                <span class="page-num" style="background: rgba(245,158,11,0.16); color: #fbbf24; border-color: rgba(245,158,11,0.32);">PAGE 03</span>
+                <span class="page-tag" data-i18n="tag.growth">Planning &amp; Growth</span>
+                <span class="page-route">#view-notices</span>
+              </div>
+              <h3 data-i18n="p3.title">Growth Notices &amp; Version History</h3>
+              <p class="page-summary" data-i18n="p3.sum">
+                A living sticky-note board designed for ideas, weekly plans, and breakthroughs that evolve over time — complete with automatic snapshot versioning.
+              </p>
+              <ul class="feature-list">
+                <li><span class="feature-dot"></span><span data-i18n-html="p3.f1"><strong>Color-Coded Cards</strong> supporting 6 accents, custom comma-separated tags, and one-click pinning to the Dashboard.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p3.f2"><strong>Growth Stage Lifecycle</strong>: move notes from <em>Seed Idea</em> &rarr; <em>In Progress</em> &rarr; <em>Achieved</em> or <em>Reference</em>.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p3.f3"><strong>Automatic Update History</strong>: every edit writes a snapshot plus optional change summary to <code>notice_history</code>, viewable in a chronological modal.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p3.f4"><strong>Instant Filtering</strong> by Pinned Only, Category, Stage, or live search across titles, content, and tags.</span></li>
+              </ul>
+              <div class="page-foot">
+                <span class="snapshot-note" data-i18n="p3.note">Live capture: 3 notices displayed across In Progress, Seed, and Reference stages.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Page 4: Tasks & Todos -->
+          <article class="page-card is-reversed reveal-on-scroll" data-category="daily" style="--accent: #818cf8;" id="page-todos">
+            <div class="page-media">
+              <button type="button" class="screenshot-trigger" data-zoom-index="3" aria-label="Enlarge screenshot of Tasks and Todos page">
+                <img src="./assets/screenshots/04-tasks-todos.png" alt="Growth Deck Tasks and Todos page screenshot" loading="lazy">
+                <span class="zoom-overlay" data-i18n="zoom.badge">Click to Zoom</span>
+              </button>
+            </div>
+            <div class="page-content">
+              <div class="page-meta-row">
+                <span class="page-num">PAGE 04</span>
+                <span class="page-tag" data-i18n="tag.daily">Daily Tracking</span>
+                <span class="page-route">#view-todos</span>
+              </div>
+              <h3 data-i18n="p4.title">Tasks &amp; Todos Manager</h3>
+              <p class="page-summary" data-i18n="p4.sum">
+                Full task management with priorities, due dates, recurring schedules, and exact reminder alert timestamps wired straight into the in-app alert engine.
+              </p>
+              <ul class="feature-list">
+                <li><span class="feature-dot"></span><span data-i18n-html="p4.f1"><strong>Status Tabs &amp; Multi-Filters</strong> — switch between All, Pending, and Completed while filtering by category, priority, or keyword search.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p4.f2"><strong>Priority Levels</strong> — Urgent, High, Normal, and Low with color-coded visual cues.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p4.f3"><strong>Due Date &amp; Reminder Time</strong> fields via native <code>datetime-local</code> inputs so tasks appear in Upcoming Task Alerts.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p4.f4"><strong>Recurring Routines</strong> — configure tasks to repeat daily or weekly without manual re-entry.</span></li>
+              </ul>
+              <div class="page-foot">
+                <span class="snapshot-note" data-i18n="p4.note">Live capture: Filter toolbar and 2 pending tasks shown with quick actions.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Page 5: Habit Streaks -->
+          <article class="page-card reveal-on-scroll" data-category="daily" style="--accent: #10b981;" id="page-habits">
+            <div class="page-media">
+              <button type="button" class="screenshot-trigger" data-zoom-index="4" aria-label="Enlarge screenshot of Habit Streaks page">
+                <img src="./assets/screenshots/05-habit-streaks.png" alt="Growth Deck Habit Streaks page screenshot" loading="lazy">
+                <span class="zoom-overlay" data-i18n="zoom.badge">Click to Zoom</span>
+              </button>
+            </div>
+            <div class="page-content">
+              <div class="page-meta-row">
+                <span class="page-num" style="background: rgba(16,185,129,0.16); color: #34d399; border-color: rgba(16,185,129,0.32);">PAGE 05</span>
+                <span class="page-tag" data-i18n="tag.daily">Daily Tracking</span>
+                <span class="page-route">#view-habits</span>
+              </div>
+              <h3 data-i18n="p5.title">Habit Streaks</h3>
+              <p class="page-summary" data-i18n="p5.sum">
+                Turn small daily routines into lasting momentum with color-themed habit cards, automatic consecutive-day streak calculations, and 7-day visual check grids.
+              </p>
+              <ul class="feature-list">
+                <li><span class="feature-dot"></span><span data-i18n-html="p5.f1"><strong>Custom Habit Builder</strong> with name, motivational description ("why it matters"), category, and 5 accent themes.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p5.f2"><strong>7-Day Check Bubbles</strong> displaying done vs. missed days with a highlighted ring for today.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p5.f3"><strong>Automatic Streak Counter</strong> calculated from the normalized <code>habit_logs</code> table (unique per habit &amp; date).</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p5.f4"><strong>Starter Habits Pre-Seeded</strong> — Morning Focus, Deep Work, Exercise, Reading, and Evening Reflection ready on first launch.</span></li>
+              </ul>
+              <div class="page-foot">
+                <span class="snapshot-note" data-i18n="p5.note">Live capture: 5 daily habit cards with 7-day history grids and toggle buttons.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Page 6: Goals & Growth -->
+          <article class="page-card is-reversed reveal-on-scroll" data-category="growth" style="--accent: #a855f7;" id="page-goals">
+            <div class="page-media">
+              <button type="button" class="screenshot-trigger" data-zoom-index="5" aria-label="Enlarge screenshot of Goals and Growth page">
+                <img src="./assets/screenshots/06-goals-growth.png" alt="Growth Deck Goals and Growth page screenshot" loading="lazy">
+                <span class="zoom-overlay" data-i18n="zoom.badge">Click to Zoom</span>
+              </button>
+            </div>
+            <div class="page-content">
+              <div class="page-meta-row">
+                <span class="page-num" style="background: rgba(168,85,247,0.16); color: #d8b4fe; border-color: rgba(168,85,247,0.32);">PAGE 06</span>
+                <span class="page-tag" data-i18n="tag.growth">Planning &amp; Growth</span>
+                <span class="page-route">#view-goals</span>
+              </div>
+              <h3 data-i18n="p6.title">Goals &amp; Long-Term Milestones</h3>
+              <p class="page-summary" data-i18n="p6.sum">
+                Step back from daily checklists and track quarterly objectives and big life milestones with target dates and smooth progress sliders.
+              </p>
+              <ul class="feature-list">
+                <li><span class="feature-dot"></span><span data-i18n-html="p6.f1"><strong>Target Completion Dates</strong> keep long-horizon projects anchored to clear deadlines.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p6.f2"><strong>Percentage Progress Indicators</strong> (0–100%) update dynamically as milestones move forward.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p6.f3"><strong>Status &amp; Milestones Schema</strong> stored in SQLite (<code>goals</code> table) ready for structured goal reviews.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p6.f4"><strong>Clean Two-Column Card Grid</strong> with an inviting empty state when you're ready to set your first goal.</span></li>
+              </ul>
+              <div class="page-foot">
+                <span class="snapshot-note" data-i18n="p6.note">Live capture: Clean empty state ready for adding long-term goals via modal.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Page 7: Daily Journal -->
+          <article class="page-card reveal-on-scroll" data-category="growth" style="--accent: #38bdf8;" id="page-journal">
+            <div class="page-media">
+              <button type="button" class="screenshot-trigger" data-zoom-index="6" aria-label="Enlarge screenshot of Daily Journal page">
+                <img src="./assets/screenshots/07-daily-journal.png" alt="Growth Deck Daily Journal page screenshot" loading="lazy">
+                <span class="zoom-overlay" data-i18n="zoom.badge">Click to Zoom</span>
+              </button>
+            </div>
+            <div class="page-content">
+              <div class="page-meta-row">
+                <span class="page-num" style="background: rgba(56,189,248,0.16); color: #7dd3fc; border-color: rgba(56,189,248,0.32);">PAGE 07</span>
+                <span class="page-tag" data-i18n="tag.growth">Planning &amp; Growth</span>
+                <span class="page-route">#view-reflections</span>
+              </div>
+              <h3 data-i18n="p7.title">Daily Reflection &amp; Micro-Journal</h3>
+              <p class="page-summary" data-i18n="p7.sum">
+                A distraction-free split-panel journal that helps you prime your morning priorities and wind down by capturing evening wins and mood trends.
+              </p>
+              <ul class="feature-list">
+                <li><span class="feature-dot"></span><span data-i18n-html="p7.f1"><strong>Morning Focus &amp; Priorities</strong> textarea to define the 1–3 outcomes that make today a win — previewed right on the Dashboard banner.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p7.f2"><strong>Evening Review &amp; Wins</strong> panel to document lessons learned, gratitude, and accomplishments.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p7.f3"><strong>One-Click Mood Selector</strong> (Great, Good, Neutral, Challenging) synced directly with the Dashboard mood card.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p7.f4"><strong>Date-Indexed Persistence</strong> — browse or update any past date's entry uniquely keyed by date in SQLite.</span></li>
+              </ul>
+              <div class="page-foot">
+                <span class="snapshot-note" data-i18n="p7.note">Live capture: Split morning/evening journal view with mood buttons selected.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Page 8: Alerts & Settings -->
+          <article class="page-card is-reversed reveal-on-scroll" data-category="system" style="--accent: #f43f5e;" id="page-settings">
+            <div class="page-media">
+              <button type="button" class="screenshot-trigger" data-zoom-index="7" aria-label="Enlarge screenshot of Alerts and Settings page">
+                <img src="./assets/screenshots/08-alerts-settings.png" alt="Growth Deck Alerts and Settings page screenshot" loading="lazy">
+                <span class="zoom-overlay" data-i18n="zoom.badge">Click to Zoom</span>
+              </button>
+            </div>
+            <div class="page-content">
+              <div class="page-meta-row">
+                <span class="page-num" style="background: rgba(244,63,94,0.16); color: #fda4af; border-color: rgba(244,63,94,0.32);">PAGE 08</span>
+                <span class="page-tag" data-i18n="tag.system">Alerts &amp; System</span>
+                <span class="page-route">#view-settings</span>
+              </div>
+              <h3 data-i18n="p8.title">Daily Windows Alerts &amp; Settings</h3>
+              <p class="page-summary" data-i18n="p8.sum">
+                Control the heartbeat of Growth Deck — configure recurring Windows Toast schedules, test audio chimes, review upcoming task alarms, and enable auto-start.
+              </p>
+              <ul class="feature-list">
+                <li><span class="feature-dot"></span><span data-i18n-html="p8.f1"><strong>Daily Notification Schedule Table</strong> with custom labels, 24-hour times, repeat modes (Every Day, Weekdays, Weekends), and enable/edit/delete controls.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p8.f2"><strong>Once-Per-Day Smart Firing</strong> — tracked via <code>last_sent_date</code> in SQLite and checked every 30s by the Windows System Tray Notifier (plus a 15s server backup loop).</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p8.f3"><strong>One-Click Test Alert &amp; Web Audio Chime</strong> — plays synthesized G5/C6 chime tones and triggers a real Windows 10/11 Toast notification.</span></li>
+                <li><span class="feature-dot"></span><span data-i18n-html="p8.f4"><strong>Windows Auto-Start Guide</strong> showing one-command launchers (<code>Launch-Growth-Tracker.bat</code>, <code>Install-AutoStart.bat</code>, <code>Uninstall-AutoStart.bat</code>).</span></li>
+              </ul>
+              <div class="page-foot">
+                <span class="snapshot-note" data-i18n="p8.note">Live capture: 3 active daily schedules, sound chime toggle, and upcoming task alerts.</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STRUCTURE & QUICK START ================= -->
+    <section class="section" id="setup">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="section-kicker" data-i18n="setup.kicker">Project Blueprint</p>
+          <h2 class="section-title" data-i18n="setup.title">Folder Layout &amp; Quick Start</h2>
+          <p class="section-desc" data-i18n="setup.desc">
+            Designed to stay readable and hackable: edit HTML/JS, refresh the browser, and keep every byte of data locally.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="stack-card reveal-on-scroll">
+            <h3 data-i18n="setup.treeTitle">Repository Structure</h3>
+            <pre class="tree-block" aria-label="Folder structure diagram"><span class="tree-accent">mY tracking/</span>
+├── <span class="tree-green">backend/</span>
+│   ├── server.js          <span class="tree-muted"># Express API, scheduler, static serve</span>
+│   └── db.js              <span class="tree-muted"># SQLite schema &amp; query helpers</span>
+├── <span class="tree-green">public/</span>
+│   ├── index.html         <span class="tree-muted"># All 8 SPA views &amp; 6 modals</span>
+│   ├── app.js             <span class="tree-muted"># Client state, API calls &amp; chimes</span>
+│   ├── style.css          <span class="tree-muted"># Glassmorphism &amp; animation rules</span>
+│   └── manifest.json      <span class="tree-muted"># App-mode / PWA metadata</span>
+├── <span class="tree-amber">windows/</span>
+│   ├── start-all.ps1      <span class="tree-muted"># Boot server + tray + window</span>
+│   ├── tray-app.ps1       <span class="tree-muted"># System tray icon &amp; alert loop</span>
+│   ├── notify-toast.ps1   <span class="tree-muted"># Native Win10/11 Toast alerts</span>
+│   └── install-windows-*  <span class="tree-muted"># Startup &amp; Task Scheduler setup</span>
+├── <span class="tree-accent">data/</span>tracker.db       <span class="tree-muted"># Portable local SQLite database</span>
+├── <span class="tree-accent">scripts/</span>               <span class="tree-muted"># Optional Docker helper .bat files</span>
+└── <span class="tree-amber">demo/</span>                  <span class="tree-muted"># This portfolio showcase website</span></pre>
+          </div>
+
+          <div class="stack-card reveal-on-scroll">
+            <h3 data-i18n="setup.runTitle">Run Growth Deck Locally</h3>
+            <div class="step-list">
+              <div class="step-item">
+                <span class="step-badge">1</span>
+                <div>
+                  <strong data-i18n="setup.s1.title">Launch Native Windows App (Recommended)</strong>
+                  <code>Launch-Growth-Tracker.bat</code>
+                  <p class="snapshot-note" data-i18n="setup.s1.desc">Starts Express on port 3000, the tray notifier, and opens Growth Deck in dedicated app mode.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-badge">2</span>
+                <div>
+                  <strong data-i18n="setup.s2.title">Enable Daily Auto-Start After Reboot</strong>
+                  <code>Install-AutoStart.bat</code>
+                  <p class="snapshot-note" data-i18n="setup.s2.desc">Adds a silent Startup shortcut plus a daily Task Scheduler check at 08:55 AM.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-badge">3</span>
+                <div>
+                  <strong data-i18n="setup.s3.title">Web-Only or Optional Docker Mode</strong>
+                  <code>npm start</code> &nbsp;&bull;&nbsp; <code>docker compose up -d --build</code>
+                  <p class="snapshot-note" data-i18n="setup.s3.desc">Runs at localhost:3000 (Node) or localhost:5000 (Docker Compose, data volume mounted).</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-badge">4</span>
+                <div>
+                  <strong data-i18n="setup.s4.title">Stop Background Services Anytime</strong>
+                  <code>Stop-Growth-Tracker.bat</code>
+                  <p class="snapshot-note" data-i18n="setup.s4.desc">Cleanly shuts down the Node server and Windows system tray process.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-i18n-html="footer.left">
+        <strong style="color: var(--text-primary);">Growth Deck</strong> — Personal Activity &amp; Growth Notices Portfolio Demo
+      </div>
+      <div data-i18n-html="footer.right">
+        Built with Node.js, Express, SQLite, Vanilla JS &amp; PowerShell &nbsp;&middot;&nbsp; 8 Live Screenshots Captured from <code>localhost:3000</code>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SIMULATED WINDOWS TOAST ================= -->
+  <div class="demo-toast" id="demoToast" role="status" aria-live="polite" aria-hidden="true">
+    <div class="demo-toast-icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+    </div>
+    <div>
+      <strong data-i18n="toast.title">Growth Deck: Evening Growth Review</strong>
+      <p data-i18n="toast.body">Time to log today's activities, check off habits, and update your growth notice board! (Demo preview)</p>
+    </div>
+    <button type="button" class="demo-toast-close" id="demoToastClose" aria-label="Dismiss preview notification">&times;</button>
+  </div>
+
+  <!-- ================= NATIVE SCREENSHOT LIGHTBOX DIALOG ================= -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="lightbox-header">
+      <h2 id="lightboxTitle">Page Screenshot</h2>
+      <form method="dialog">
+        <button type="submit" class="lightbox-close" aria-label="Close screenshot preview">&times;</button>
+      </form>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightboxImg" src="" alt="">
+    </div>
+    <div class="lightbox-footer">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+      <div class="lightbox-nav">
+        <button type="button" class="btn btn-secondary" id="lightboxPrev" data-i18n="lightbox.prev" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;">&larr; Prev</button>
+        <button type="button" class="btn btn-primary" id="lightboxNext" data-i18n="lightbox.next" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;">Next &rarr;</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
