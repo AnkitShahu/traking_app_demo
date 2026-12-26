@@ -444,9 +444,17 @@ img {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-secondary);
+  text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: color 0.15s ease;
+}
+
+.window-title:hover {
+  color: var(--indigo-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .carousel-pause-btn {

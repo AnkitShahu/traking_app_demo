@@ -11,13 +11,14 @@
       'nav.architecture': 'Architecture',
       'nav.pages': 'Page Walkthrough',
       'nav.setup': 'Structure & Run',
-      'nav.cta': 'Explore 9 Pages',
+      'nav.cta': 'Open Live App',
 
       // Hero
       'hero.eyebrow': 'Local-First Windows Desktop & Web App',
       'hero.title1': 'Track Daily Growth.',
       'hero.title2': 'Stay Nudged Every Day.',
       'hero.lead': '<strong>Growth Deck</strong> is a lightweight personal productivity assistant built with <strong>Node.js, Express, SQLite, Vanilla JS</strong>, and native <strong>PowerShell Windows Toast Alerts</strong>. No React bundler, no cloud lock-in — your habits, tasks, growth notices, and daily journal stay 100% private on your PC.',
+      'hero.btnLive': 'Open Live App',
       'hero.btnPages': 'View Page-Wise Breakdown',
       'hero.btnToast': 'Preview Alert Animation',
       'carousel.pause': 'Pause',
@@ -233,7 +234,7 @@
 
       // Footer, Toast & Lightbox
       'footer.left': '<strong style="color: var(--text-primary);">Growth Deck</strong> — Personal Activity &amp; Growth Notices Portfolio Demo',
-      'footer.right': 'Built with Node.js, Express, SQLite, Vanilla JS &amp; PowerShell &nbsp;&middot;&nbsp; 8 Live Screenshots Captured from <code>localhost:3000</code>',
+      'footer.right': 'Live App: <a href="https://grow-desk.vercel.app/" target="_blank" rel="noopener noreferrer" style="color: var(--indigo-bright);"><code>https://grow-desk.vercel.app/</code></a> &nbsp;&middot;&nbsp; Built with Node.js, Express, SQLite, Vanilla JS &amp; PowerShell',
       'toast.title': 'Growth Deck: Evening Growth Review',
       'toast.body': "Time to log today's activities, check off habits, and update your growth notice board! (Demo preview)",
       'lightbox.prev': '← Prev',
@@ -247,13 +248,14 @@
       'nav.architecture': 'Architecture',
       'nav.pages': 'Har Page Ka Tour',
       'nav.setup': 'Structure aur Run',
-      'nav.cta': '9 Pages Dekho',
+      'nav.cta': 'Live App Kholo',
 
       // Hero
       'hero.eyebrow': 'Local-First Windows Desktop aur Web App',
       'hero.title1': 'Roz Ki Growth Track Karo.',
       'hero.title2': 'Har Din Reminder Pao.',
       'hero.lead': '<strong>Growth Deck</strong> ek lightweight personal productivity assistant hai jo <strong>Node.js, Express, SQLite, Vanilla JS</strong>, aur native <strong>PowerShell Windows Toast Alerts</strong> se bana hai. Koi React bundler nahi, koi cloud lock-in nahi — aapki habits, tasks, growth notices aur diary 100% aapke PC pe private rehte hain.',
+      'hero.btnLive': 'Live App Kholo',
       'hero.btnPages': 'Page-Wise Breakdown Dekho',
       'hero.btnToast': 'Alert Animation Preview',
       'carousel.pause': 'Roko',
@@ -469,7 +471,7 @@
 
       // Footer, Toast & Lightbox
       'footer.left': '<strong style="color: var(--text-primary);">Growth Deck</strong> — Personal Activity aur Growth Notices Portfolio Demo',
-      'footer.right': 'Node.js, Express, SQLite, Vanilla JS &amp; PowerShell se bana &nbsp;&middot;&nbsp; 8 Live Screenshots <code>localhost:3000</code> se',
+      'footer.right': 'Live App: <a href="https://grow-desk.vercel.app/" target="_blank" rel="noopener noreferrer" style="color: var(--indigo-bright);"><code>https://grow-desk.vercel.app/</code></a> &nbsp;&middot;&nbsp; Node.js, Express, SQLite, Vanilla JS &amp; PowerShell se bana',
       'toast.title': 'Growth Deck: Shaam Ka Growth Review',
       'toast.body': 'Aaj ki activities log karne, habits check karne aur growth notes update karne ka time ho gaya! (Demo preview)',
       'lightbox.prev': '← Pichla',

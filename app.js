@@ -98,7 +98,7 @@
     stageSlides.forEach((slide, i) => slide.classList.toggle('is-active', i === activeSlide));
     stageThumbs.forEach((thumb, i) => thumb.classList.toggle('is-active', i === activeSlide));
     if (stageTitle) {
-      stageTitle.textContent = `http://localhost:3000 — ${tr(`slide.${activeSlide}.route`, PAGES[activeSlide].route)}`;
+      stageTitle.textContent = `https://grow-desk.vercel.app/ — ${tr(`slide.${activeSlide}.route`, PAGES[activeSlide].route)}`;
     }
     if (resetTimer) {
       scheduleNextSlide();
@@ -348,7 +348,7 @@
     updateCarouselButton();
     updateFlowButton();
     if (stageTitle) {
-      stageTitle.textContent = `http://localhost:3000 — ${tr(`slide.${activeSlide}.route`, PAGES[activeSlide].route)}`;
+      stageTitle.textContent = `https://grow-desk.vercel.app/ — ${tr(`slide.${activeSlide}.route`, PAGES[activeSlide].route)}`;
     }
     if (lightbox?.open) {
       renderLightbox(lightboxIndex);
